@@ -1,6 +1,5 @@
-// ===== GIAO DIỆN MỚI - MÀN CHI TIẾT SẢN PHẨM (bản thử) =====
-// Chỉ bật ở bản test (linhikigaicvtts-ops.github.io), máy em (localhost) hoặc khi thêm ?ui=moi.
-// Bản chính (dongtam-app-linh) chưa bật. Tắt hẳn: thêm ?ui=cu.
+// ===== GIAO DIỆN MỚI - MÀN CHI TIẾT SẢN PHẨM (đã chốt) =====
+// Đã chốt 21/12/2026: bật cho cả bản test và bản chính. Tắt trên 1 máy: thêm ?ui=cu (bật lại: ?ui=moi).
 //  1. Ô "Giá tốt nhất hiện có" trên cùng (tự chọn giá thấp nhất trong Sale CT1/CT2, xả kho, CT Xuân).
 //  2. Hàng "Báo giá thường": Niêm yết · Nhận kho · Đi giao (luôn hiện).
 //  3. Giá chi tiết các chương trình gom vào 1 mục bấm mở.
@@ -10,7 +9,7 @@
   if(/[?&]ui=cu/.test(q)) { try{localStorage.setItem('ui_moi','0');}catch(e){} }
   if(/[?&]ui=moi/.test(q)) { try{localStorage.setItem('ui_moi','1');}catch(e){} }
   var ls=''; try{ ls=localStorage.getItem('ui_moi')||''; }catch(e){}
-  var bat = ls==='1' || (ls!=='0' && /linhikigaicvtts-ops\.github\.io|localhost|127\.0\.0\.1/.test(location.hostname));
+  var bat = ls!=='0';   // đã chốt 21/12/2026: bật cho mọi trang
   if(!bat) return;
   document.documentElement.classList.add('ui-moi');
 
