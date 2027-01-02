@@ -75,3 +75,30 @@
   document.addEventListener('input',function(e){ if(e.target&&e.target.id==='dp-qty-input') try{ ve(); }catch(x){} });
   document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('#dp')) setTimeout(function(){ try{ ve(); }catch(x){} },50); });
 })();
+
+// ===== Tab "Hình ảnh": gom nút Chia sẻ ảnh + Gửi ảnh công ty vào đây (bỏ khỏi chân màn / menu ⋯) =====
+(function(){
+  function dongBo(){
+    var pA=document.getElementById('dp-panel-anh'); if(!pA) return;
+    var hang=document.getElementById('dpa-nut');
+    if(!hang){
+      hang=document.createElement('div'); hang.id='dpa-nut';
+      hang.style.cssText='display:flex;gap:8px;margin:10px 0 4px';
+      hang.innerHTML='<button type="button" id="dpa-chiase" class="dp-btn dp-btn-green" style="flex:1;min-height:46px">🖼️ Chia sẻ ảnh</button>'
+        +'<button type="button" id="dpa-cty" class="dp-btn" style="flex:1;min-height:46px;background:#fff;border:1.5px solid #1565C0;color:#1565C0;font-weight:700">🏢 Gửi ảnh công ty</button>';
+      pA.insertBefore(hang, pA.firstChild);
+      document.getElementById('dpa-chiase').onclick=function(){ if(typeof chiaSeAnhSanPham==='function') chiaSeAnhSanPham(curP_ma); };
+      document.getElementById('dpa-cty').onclick=function(){ if(typeof anhCtyMo==='function') anhCtyMo([curP_ma]); };
+    }
+    // nút gốc ở chân màn: ẩn hẳn (menu ⋯ tự bỏ nút đang ẩn)
+    var goc=document.querySelector('#dp-footer button[onclick^="chiaSeAnhSanPham"]'); if(goc) goc.style.display='none';
+    var cty=document.getElementById('act-dp');
+    var coCty=!!(cty&&cty.style.display!=='none');
+    if(cty){ cty.dataset.dpa='1'; cty.style.display='none'; }
+    document.getElementById('dpa-cty').style.display=coCty?'':'none';
+  }
+  var cu=window.showDP;
+  if(typeof cu==='function') window.showDP=function(){ var act=document.getElementById('act-dp'); if(act&&act.dataset.dpa) act.style.display=''; var r=cu.apply(this,arguments); setTimeout(function(){ try{ dongBo(); }catch(e){} },0); return r; };
+  // ảnh công ty tải xong sau -> đồng bộ lại
+  setTimeout(function(){ try{ dongBo(); }catch(e){} },3000);
+})();
